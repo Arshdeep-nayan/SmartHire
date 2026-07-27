@@ -1,5 +1,6 @@
 package com.smarthire.auth_service.service;
 
+import com.smarthire.auth_service.Exception.UserAlreadyExistsException;
 import com.smarthire.auth_service.model.Users;
 import com.smarthire.auth_service.repository.UserRepository;
 import jakarta.validation.Valid;
@@ -32,9 +33,19 @@ public class UserService {
 
         log.info("Registering user with email: {}", user.getEmail());
 
-        user.setPassword(encoder.encode(user.getPassword()));
+        if (repo.findByEmail(user.getEmail()).isPresent()) {
 
-        Users savedUser = repo.save(user);
+            log.warn("Registration failed. User already exists with email: {}", user.getEmail());
+
+            throw new UserAlreadyExistsException(
+                    "User already exists with email: " + user.getEmail());
+        }
+
+        user.setPassword(
+                encoder.encode(user.getPassword()));
+
+        Users savedUser =
+                repo.save(user);
 
         log.info("User registered successfully: {}", savedUser.getEmail());
 

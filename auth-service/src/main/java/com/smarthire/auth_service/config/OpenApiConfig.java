@@ -30,13 +30,13 @@ public class OpenApiConfig {
                         .description("""
                                 ## Getting Started
 
-                                This service is used to generate the JWT required for all protected APIs.
+                                This service is used to create a new user account and generate the JWT required for accessing all protected APIs.
 
-                                ### Steps
+                                ### One-Time Authentication
 
-                                1. Register a new user using **POST /api/register** (if you don't already have an account).
+                                1. Register a new user using **POST /api/register** (skip this step if you already have an account).
 
-                                2. Login using **POST /api/login**.
+                                2. Login using **POST /api/login** with your registered credentials.
 
                                 3. Copy the JWT token from the response.
 
@@ -48,7 +48,11 @@ public class OpenApiConfig {
 
                                 7. Click **Authorize**.
 
-                                8. You can now test any protected API endpoint.
+                                8. Close the authorization dialog.
+
+                                > **Important:** You only need to authorize once. Swagger persists your JWT, so the same token is automatically used across all protected SmartHire microservices until it expires.
+
+                                9. You can now test any protected API endpoint.
                                 """))
 
                 .servers(List.of(server));
