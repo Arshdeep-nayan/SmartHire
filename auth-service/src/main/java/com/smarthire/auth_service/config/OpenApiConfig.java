@@ -30,29 +30,19 @@ public class OpenApiConfig {
                         .description("""
                                 ## Getting Started
 
-                                This service is used to create a new user account and generate the JWT required for accessing all protected APIs.
+                                This service is used to register new users and authenticate existing users.
 
-                                ### One-Time Authentication
+                                ### Available Endpoints
 
-                                1. Register a new user using **POST /api/register** (skip this step if you already have an account).
+                                1. Use **POST /api/register** to create a new user account.
 
-                                2. Login using **POST /api/login** with your registered credentials.
+                                2. Use **POST /api/login** to authenticate and generate a JWT.
 
-                                3. Copy the JWT token from the response.
+                                3. Copy the JWT token from the login response.
 
-                                4. Switch to the desired microservice from the service dropdown.
+                                ### Next Step
 
-                                5. Click the **Authorize** button.
-
-                                6. Paste the JWT token into the authorization field.
-
-                                7. Click **Authorize**.
-
-                                8. Close the authorization dialog.
-
-                                > **Important:** You only need to authorize once. Swagger persists your JWT, so the same token is automatically used across all protected SmartHire microservices until it expires.
-
-                                9. You can now test any protected API endpoint.
+                                Switch to any protected SmartHire microservice to authorize using the generated JWT and start testing the protected APIs.
                                 """))
 
                 .servers(List.of(server));

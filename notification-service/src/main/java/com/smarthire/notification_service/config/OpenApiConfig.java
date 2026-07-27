@@ -35,7 +35,7 @@ public class OpenApiConfig {
                         .description("""
                                 ## Before Testing Protected APIs
 
-                                ### One-Time Authentication
+                                ### One-Time Setup (Skip if Already Completed)
 
                                 1. Select **Authentication Service** from the service dropdown.
 
@@ -45,19 +45,19 @@ public class OpenApiConfig {
 
                                 4. Copy the JWT token from the response.
 
-                                5. Click the **Authorize** button.
+                                ### Next Step
 
-                                6. Paste the JWT token into the authorization field.
+                                5. Switch to the **Notification Service** from the service dropdown.
 
-                                7. Click **Authorize**.
+                                6. Click the **Authorize** button.
 
-                                8. Close the authorization dialog.
+                                7. Paste the JWT token into the authorization field.
+
+                                8. Click **Authorize**.
+
+                                9. Close the authorization dialog.
 
                                 > **Important:** You only need to authorize once. Swagger persists your JWT, so the same token is automatically used across all protected SmartHire microservices until it expires.
-
-                                ### Testing This Service
-
-                                9. Switch back to the **Notification Service** from the service dropdown.
 
                                 10. You can now test any protected API endpoint.
                                 """))
